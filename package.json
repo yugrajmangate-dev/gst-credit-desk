@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "An open agentic website that checks a month's GST input tax credit in the visitor's browser.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"
