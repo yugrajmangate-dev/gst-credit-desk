@@ -81,7 +81,7 @@
       "check_blocked_credit",
       "load_sample_month",
       "flag_possibly_blocked",
-      "remove_flag",
+      "unflag_invoice",
       "save_followup_draft",
       "forget_this_month"
     ]

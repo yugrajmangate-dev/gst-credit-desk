@@ -1,0 +1,19 @@
+{
+  "name": "gst-credit-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An open agentic website that checks a month's GST input tax credit in the visitor's browser.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "spec": "node tools/spec.mjs",
+    "build": "node tools/spec.mjs && node .spec/skills/agentify-website/scripts/build_network.mjs site/gst_credit_desk.hocon --manifest site/agent-manifest.json",
+    "test": "node --test \"site/tests/*.test.mjs\"",
+    "serve": "node tools/spec.mjs && node .spec/skills/agentify-website/scripts/serve_site.mjs site --port 8080",
+    "check": "node tools/spec.mjs && node .spec/conformance/check_site.mjs",
+    "sample": "node tools/make-sample.mjs"
+  }
+}

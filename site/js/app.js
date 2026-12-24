@@ -333,11 +333,12 @@ function h(tag, props = {}, ...children) {
     else if (k in el && k !== 'list') el[k] = v;
     else el.setAttribute(k, v === true ? '' : v);
   }
-  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : String(c));
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) el.append(typeof c === 'object' ? c : String(c));
   return el;
 }
 
 const $ = (sel) => document.querySelector(sel);
+const FILTERS = ['all', 'at_risk', 'blocked', 'eligible'];
 
 class DeskView {
   constructor(page) {
@@ -357,9 +358,9 @@ class DeskView {
       this.showError(result.ok ? '' : result.reason);
       if (result.ok) $('#results').scrollIntoView({ behavior: 'smooth' });
     });
-    for (const button of document.querySelectorAll('[data-filter]')) {
-      button.addEventListener('click', () => {
-        this.filter = button.dataset.filter;
+    for (const filter of FILTERS) {
+      $(`#filter-${filter}`).addEventListener('click', () => {
+        this.filter = filter;
         this.render();
       });
     }
@@ -410,7 +411,7 @@ class DeskView {
     $('#c-blocked').textContent = `${m.invoicesByVerdict.blocked} invoices`;
     $('#import-notes').replaceChildren(...m.importNotes.map((n) => h('li', {}, n)));
     $('#import-notes').hidden = !m.importNotes.length;
-    for (const button of document.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed', String(button.dataset.filter === this.filter));
+    for (const filter of FILTERS) $(`#filter-${filter}`).setAttribute('aria-pressed', String(filter === this.filter));
     this.renderRows(checked);
     this.renderFollowups(checked);
   }

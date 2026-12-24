@@ -106,7 +106,7 @@ class SiteActions {
         execute: (args) => App.page.flagPossiblyBlocked(args),
       },
       {
-        name: "remove_flag",
+        name: "unflag_invoice",
         description: "Remove a possibly-blocked flag, so the invoice's credit counts again. Call it only when the visitor asks.",
         effect: "write",
         inputSchema: { type: "object", additionalProperties: false, required: ["invoiceNo"], properties: { invoiceNo: INVOICE_NO, supplierGstin: SUPPLIER_GSTIN } },
@@ -114,7 +114,7 @@ class SiteActions {
       },
       {
         name: "save_followup_draft",
-        description: "Save a follow-up message to one supplier on the page, for the visitor to copy and send themselves. Nothing is sent. The site refuses a draft that misses any of that supplier's invoice numbers, or a Hindi or Marathi draft not written in Devanagari. Saving again replaces the supplier's draft.",
+        description: "Save a follow-up message to one supplier on the page, for the visitor to copy and send themselves. Call it only when the visitor asks for a follow-up. Nothing is sent. The site refuses a draft that misses any of that supplier's invoice numbers, or a Hindi or Marathi draft not written in Devanagari. Saving again replaces the supplier's draft.",
         effect: "write",
         inputSchema: {
           type: "object",
