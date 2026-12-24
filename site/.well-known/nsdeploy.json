@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "gst_credit_desk",
+      "front_man": "credit_desk",
+      "aliases": [
+        "gst_credit_desk",
+        "credit_desk"
+      ],
+      "url": "gst_credit_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

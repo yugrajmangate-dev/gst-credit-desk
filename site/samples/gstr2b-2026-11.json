@@ -1,0 +1,291 @@
+{
+ "data": {
+  "gstin": "27ABCFS4821K1Z0",
+  "rtnprd": "112026",
+  "version": "sample",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "07AAGCL4471E1ZK",
+     "trdnm": "Ledgerline Software Pvt Ltd",
+     "inv": [
+      {
+       "inum": "LS/INV/88412",
+       "dt": "01-11-2026",
+       "val": 14160,
+       "txval": 12000,
+       "igst": 2160,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AAHFH5530D1ZN",
+     "trdnm": "Hotel Shivneri",
+     "inv": [
+      {
+       "inum": "HS/5521",
+       "dt": "02-11-2026",
+       "val": 14700,
+       "txval": 14000,
+       "igst": 0,
+       "cgst": 350,
+       "sgst": 350,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AQDPS7314M1ZD",
+     "trdnm": "Shree Ganesh Steel Traders",
+     "inv": [
+      {
+       "inum": "SGT/2611",
+       "dt": "03-11-2026",
+       "val": 218300,
+       "txval": 185000,
+       "igst": 0,
+       "cgst": 16650,
+       "sgst": 16650,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SGT/2638",
+       "dt": "17-11-2026",
+       "val": 146910,
+       "txval": 124500,
+       "igst": 0,
+       "cgst": 11205,
+       "sgst": 11205,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SGT/2652",
+       "dt": "24-11-2026",
+       "val": 115640,
+       "txval": 98000,
+       "igst": 0,
+       "cgst": 8820,
+       "sgst": 8820,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27ADZPA8125B1ZK",
+     "trdnm": "Annapurna Sweets & Hampers",
+     "inv": [
+      {
+       "inum": "ASH/1093",
+       "dt": "04-11-2026",
+       "val": 37800,
+       "txval": 36000,
+       "igst": 0,
+       "cgst": 900,
+       "sgst": 900,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "29AAKFD2290L1Z0",
+     "trdnm": "Deccan Freight Carriers",
+     "inv": [
+      {
+       "inum": "DFC/1137",
+       "dt": "06-11-2026",
+       "val": 25200,
+       "txval": 24000,
+       "igst": 1200,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DFC/1204",
+       "dt": "20-11-2026",
+       "val": 33075,
+       "txval": 31500,
+       "igst": 1575,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "33AABCK6612R1Z9",
+     "trdnm": "Kaveri Electricals Pvt Ltd",
+     "inv": [
+      {
+       "inum": "KE/26-27/0412",
+       "dt": "10-11-2026",
+       "val": 113280,
+       "txval": 96000,
+       "igst": 17280,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KE/26-27/0436",
+       "dt": "23-11-2026",
+       "val": 52510,
+       "txval": 44500,
+       "igst": 8010,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AAJFP6603H1Z5",
+     "trdnm": "Pune Industrial Lubricants",
+     "inv": [
+      {
+       "inum": "PIL/772",
+       "dt": "16-11-2026",
+       "val": 19824,
+       "txval": 16800,
+       "igst": 0,
+       "cgst": 1512,
+       "sgst": 1512,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27BCMPP4410Q1Z0",
+     "trdnm": "Om Sai Packaging",
+     "inv": [
+      {
+       "inum": "OSP/327",
+       "dt": "26-11-2026",
+       "val": 25488,
+       "txval": 21600,
+       "igst": 0,
+       "cgst": 1944,
+       "sgst": 1944,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAFCB9031N1ZI",
+     "trdnm": "Bharat Industrial Gases Ltd",
+     "inv": [
+      {
+       "inum": "BIG/N/7802",
+       "dt": "28-11-2026",
+       "val": 21240,
+       "txval": 18000,
+       "igst": 3240,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AEKPL2287C1ZH",
+     "trdnm": "Lakshmi Tools & Hardware",
+     "inv": [
+      {
+       "inum": "LTH/0941",
+       "dt": "19-11-2026",
+       "val": 32804,
+       "txval": 27800,
+       "igst": 0,
+       "cgst": 2502,
+       "sgst": 2502,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24ACMPM7719G1ZD",
+     "trdnm": "Mehta Machine Spares",
+     "inv": [
+      {
+       "inum": "MMS/2026/1180",
+       "dt": "21-11-2026",
+       "val": 33040,
+       "txval": 28000,
+       "igst": 5040,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AFJPV3346K1ZV",
+     "trdnm": "Vishwakarma Hardware",
+     "inv": [
+      {
+       "inum": "VH/2210",
+       "dt": "18-11-2026",
+       "val": 11328,
+       "txval": 9600,
+       "igst": 0,
+       "cgst": 864,
+       "sgst": 864,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

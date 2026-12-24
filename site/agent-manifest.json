@@ -1,0 +1,89 @@
+{
+  "brand": "GST Credit Desk Assistant",
+  "networks": [
+    {
+      "name": "gst_credit_desk",
+      "front_man": "credit_desk",
+      "hocon": "./gst_credit_desk.network.json",
+      "description": "Check a month's GST input tax credit against GSTR-2B, understand each problem, and draft supplier follow-ups in English, Hindi or Marathi, with the books kept in your browser.",
+      "tags": [
+        "agentified-website",
+        "gst",
+        "india",
+        "accounting"
+      ],
+      "sample_queries": [
+        "Open the sample month. How much credit is at risk, and why?",
+        "Which suppliers do I need to chase this month? Draft a Marathi message to Om Sai Packaging.",
+        "Are the Diwali hampers for distributors safe to claim? Flag them if they may be gifts.",
+        "Is 27AAPFU0939F1ZV a valid GSTIN, and which state is it from?",
+        "Please file my GSTR-3B for this month."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no other sites. Any agent site may call its network: callers get only the GSTIN check, the blocked-credit check and the rule explanations, never a visitor's books."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gst_credit_desk",
+    "front_man": "credit_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d4b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gst_credit_desk",
+        "front_man": "credit_desk",
+        "aliases": [
+          "gst_credit_desk",
+          "credit_desk"
+        ],
+        "url": "gst_credit_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_month",
+      "list_invoices",
+      "get_invoice",
+      "explain_rule",
+      "check_gstin",
+      "check_blocked_credit",
+      "load_sample_month",
+      "flag_possibly_blocked",
+      "remove_flag",
+      "save_followup_draft",
+      "forget_this_month"
+    ]
+  }
+}

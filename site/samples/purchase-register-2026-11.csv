@@ -1,0 +1,16 @@
+Supplier GSTIN,Supplier name,Invoice no,Invoice date,Taxable value,IGST,CGST,SGST,Description,Paid on,Language
+07AAGCL4471E1ZK,Ledgerline Software Pvt Ltd,LS/INV/88412,01-11-2026,12000,2160,0,0,"ERP software subscription, November",,en
+27AAHFH5530D1ZN,Hotel Shivneri,HS/5521,02-11-2026,14000,0,350,350,Staff lunch for the Diwali celebration,,en
+27AQDPS7314M1ZD,Shree Ganesh Steel Traders,SGT/2611,03-11-2026,185000,0,16650,16650,MS sheets and plates,,mr
+27ADZPA8125B1ZK,Annapurna Sweets & Hampers,ASH/1093,04-11-2026,36000,0,900,900,Diwali hampers for distributors,,mr
+29AAKFD2290L1Z0,Deccan Freight Carriers,DFC/1187,06-11-2026,24000,1200,0,0,"Freight, Pune to Bengaluru",,en
+33AABCK6612R1Z9,Kaveri Electricals Pvt Ltd,KE/26-27/0412,09-11-2026,96000,17280,0,0,Induction motors and control cables,,en
+27BCMPP4410Q1Z0,Om Sai Packaging,OSP/318,12-11-2026,38400,0,3456,3456,Corrugated boxes,,mr
+24AAFCB9031N1ZI,Bharat Industrial Gases Ltd,BIG/N/7781,14-11-2026,52000,9360,0,0,Industrial oxygen and argon cylinders,,hi
+27AAJFP6603H1Z5,Pune Industrial Lubricants,PIL/772,16-11-2026,16800,0,1512,1512,Hydraulic oil and grease,,mr
+27AQDPS7314M1ZD,Shree Ganesh Steel Traders,SGT/2638,17-11-2026,142500,0,12825,12825,MS round bars,,mr
+29AAKFD2290L1Z0,Deccan Freight Carriers,DFC/1204,20-11-2026,31500,1575,0,0,"Freight, Pune to Hosur",,en
+33AABCK6612R1Z9,Kaveri Electricals Pvt Ltd,KE/26-27/0436,23-11-2026,44500,8010,0,0,Contactors and relays,,en
+27AQDPS7314M1ZD,Shree Ganesh Steel Traders,SGT/2652,24-11-2026,98000,0,8820,8820,MS angles and channels,,mr
+27BCMPP4410Q1Z0,Om Sai Packaging,OSP/327,26-11-2026,21600,0,1944,1944,Stretch film and strapping,,mr
+24AAFCB9031N1ZI,Bharat Industrial Gases Ltd,BIG/N/7802,28-11-2026,18000,3240,0,0,Argon refill,,hi

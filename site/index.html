@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GST Credit Desk: check your input tax credit in your browser</title>
+    <meta name="description" content="Check a month's GST input tax credit against GSTR-2B, see what is at risk and why, and draft supplier follow-ups. Your purchase register never leaves your browser.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"> GST Credit Desk</a>
+      <nav aria-label="Sections">
+        <a href="#load">Check a month</a>
+        <a href="#followups">Follow-ups</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#for-agents">For agent sites</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Know how much GST credit you can safely claim, before you file.</h1>
+        <p>Add your month's purchase register and the GSTR-2B from the GST portal. The desk matches every invoice, applies the input tax credit rules of Sections 16 and 17(5), and shows what is eligible, what is at risk and why, and which suppliers must fix their GSTR-1.</p>
+        <ul class="promises">
+          <li><strong>No upload.</strong> Your files are read by this page, in your browser. No server sees them, ours included.</li>
+          <li><strong>Your own AI, only if you want it.</strong> The assistant runs here with the AI provider and key you choose.</li>
+          <li><strong>Open to other agent sites.</strong> Billing and accounting sites can call its GSTIN and blocked-credit checks, never your books.</li>
+        </ul>
+      </section>
+
+      <section id="load" class="card" aria-labelledby="load-heading">
+        <h2 id="load-heading">Check a month</h2>
+        <form id="month-form" novalidate>
+          <div class="grid">
+            <label>Purchase register (CSV)
+              <input id="books-file" type="file" accept=".csv,text/csv">
+              <small>Columns: supplier GSTIN, invoice no, date, taxable value, IGST, CGST, SGST, and optionally description, paid on, language. <a href="samples/purchase-register-2026-11.csv" download>Example file</a></small>
+            </label>
+            <label>GSTR-2B (JSON)
+              <input id="gstr2b-file" type="file" accept=".json,application/json">
+              <small>From the GST portal: Returns, GSTR-2B, Download JSON. <a href="samples/gstr2b-2026-11.json" download>Example file</a></small>
+            </label>
+            <label>Your GSTIN <span class="optional">(optional)</span>
+              <input id="gstin" type="text" maxlength="15" autocomplete="off" spellcheck="false" placeholder="Read from the GSTR-2B if empty">
+            </label>
+            <label>Business name <span class="optional">(optional, used to sign follow-ups)</span>
+              <input id="business-name" type="text" maxlength="80" autocomplete="organization">
+            </label>
+            <label>Sector <span class="optional">(for the blocked-credit exceptions)</span>
+              <select id="sector"><option value="">Not given</option></select>
+            </label>
+          </div>
+          <p id="load-error" class="error" role="alert"></p>
+          <div class="actions">
+            <button type="submit">Check the month</button>
+            <button id="sample-button" type="button" class="secondary">Try the sample month</button>
+          </div>
+        </form>
+        <div class="saved">
+          <p id="saved-status" role="status"></p>
+          <button id="forget-button" type="button" class="danger" hidden>Forget this month</button>
+        </div>
+      </section>
+
+      <section id="results" class="card" aria-labelledby="month-title" hidden>
+        <h2 id="month-title">Input tax credit</h2>
+        <p id="month-business" class="muted"></p>
+        <div class="tiles">
+          <div class="tile tile-eligible"><span>Safe to claim</span><strong id="t-eligible"></strong><small id="c-eligible"></small></div>
+          <div class="tile tile-at_risk"><span>At risk</span><strong id="t-atrisk"></strong><small id="c-atrisk"></small></div>
+          <div class="tile tile-blocked"><span>Blocked</span><strong id="t-blocked"></strong><small id="c-blocked"></small></div>
+        </div>
+        <ul id="import-notes" class="notes" hidden></ul>
+        <div class="filters" role="group" aria-label="Show invoices">
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="at_risk">At risk</button>
+          <button type="button" data-filter="blocked">Blocked</button>
+          <button type="button" data-filter="eligible">Safe to claim</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Invoice</th><th>Supplier</th><th>Date</th><th class="num">Tax</th><th>Credit</th><th>Against GSTR-2B</th></tr></thead>
+            <tbody id="invoice-rows"></tbody>
+          </table>
+          <p id="no-rows" class="muted" hidden>No invoices here.</p>
+        </div>
+        <p class="muted small">Select an invoice number to see the books against GSTR-2B and each finding with its section.</p>
+      </section>
+
+      <section id="followups" class="card" aria-labelledby="followups-heading" hidden>
+        <h2 id="followups-heading">Supplier follow-ups</h2>
+        <p class="muted">These suppliers must file or amend invoices in their GSTR-1 before you can claim the credit. Drafts stay on this page: you copy and send them yourself.</p>
+        <div id="followup-list"></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the GST Credit Desk</h2>
+        <p>The assistant reads the month open on this page, explains each finding from the desk's own rules, checks GSTINs and blocked credits, flags doubtful purchases, and drafts supplier follow-ups in English, Hindi or Marathi.</p>
+        <p class="assistant-note">Your messages and the page data the assistant reads, including invoice details, go to the AI provider you choose in the settings below, with your own key. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="for-agents" class="card" aria-labelledby="for-agents-heading">
+        <h2 id="for-agents-heading">For other agent sites</h2>
+        <p>This is an open agentic website. Its agent network is public, and any agent site can list it as a partner tool:</p>
+        <p><code id="network-url">gst_credit_desk</code></p>
+        <p>When another site calls it, the network runs in that visitor's browser and can only check a GSTIN's format and state, check a purchase against the Section 17(5) blocked-credit rules, and explain a credit rule. A visitor's books, flags and drafts are never shared: they exist only on this page. Files: <a href="agent-manifest.json">agent-manifest.json</a>, <a href="gst_credit_desk.network.json">the network</a>, <a href="links.json">links.json</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Decision support, not legal advice. Rules as of December 2026: Sections 16 and 17(5) of the CGST Act and Rule 37. The example business and its suppliers are made up.</p>
+    </footer>
+
+    <dialog id="forget-dialog" aria-labelledby="forget-title">
+      <form method="dialog">
+        <h2 id="forget-title">Forget this month?</h2>
+        <p>This deletes the month, its flags and its drafts from this page and from this browser. Your own files on your computer stay as they are.</p>
+        <ul id="forget-details"></ul>
+        <div class="actions">
+          <button type="submit" value="forget" class="danger">Forget the month</button>
+          <button type="submit" value="keep" class="secondary" autofocus>Keep the month</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
