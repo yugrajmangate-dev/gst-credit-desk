@@ -219,7 +219,7 @@ export class AssistantMount {
         return {refusal: check.reason};
       }
       return {
-        "Month": `${check.month}, ${check.invoices} invoices`,
+        "Month": `${check.month}, ${check.invoices} invoice${check.invoices === 1 ? "" : "s"}`,
         "Flags": String(check.flags),
         "Follow-up drafts": String(check.drafts),
         "Saved in this browser": check.savedInBrowser ? "Yes, deleted too" : "No",

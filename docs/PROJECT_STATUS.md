@@ -12,8 +12,10 @@
 
 - 2026-12-25: with the entrant's OK, the repo is public and the site is live at https://gst-credit-desk.vercel.app (Vercel project gst-credit-desk, deployed from `site/` with `vercel deploy --prod`; no git auto-deploy, so redeploy after changes). The conformance check on the https URL gives Result PASS, S2 included (P2 skipped without a key). Checked in Chrome on the live URL: sample month gives the same totals, 18 rows, "11 website actions connected", no console errors. `site/.vercelignore` keeps `.env*` out of uploads (the CLI's link step writes a `.env.local` with a short-lived token).
 
+- 2026-12-25 (late): the entrant created the Devpost project; filled from docs/SUBMISSION.md: name, tagline, story, 8 tags, live + repo links, thumbnail and 2 captioned gallery images (docs/media), site URL and required screenshot. 3/5 steps; left: video link, the employee question (entrant's own declaration), terms tick, Submit. Fixed "1 invoices" on the result tiles and in the forget dialog (now "1 invoice"); redeployed; 30/30 tests pass.
+
 ## Next
-1. Entrant: click "Start project" on the Open Agentic Web Devpost page (it shows a CAPTCHA); Claude then fills it from docs/SUBMISSION.md.
+1. Entrant: answer "Are you or any team member an employee of Cognizant, Mozilla or AWS?" on the Devpost Additional info step.
 2. Entrant: an LLM key with a spending limit (Otari or OpenRouter), entered in the page's AI model settings, to try the sample queries once.
 3. With the key: rerun `npm run check -- https://gst-credit-desk.vercel.app/` with CONFORMANCE_OTARI_API_KEY set for P2.
 4. Entrant: record the video (docs/VIDEO_SCRIPT.md), own voice, under 2 minutes; upload Public.

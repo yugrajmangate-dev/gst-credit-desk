@@ -7,6 +7,8 @@ import {
   checkBlockedCredit, checkFollowupDraft, checkGstin, checkMonth, dateFacts, readMonth, rupees, templateFollowup,
 } from './desk.js';
 
+const countLabel = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 const STORE_KEY = 'gst-credit-desk/v1';
 const SAMPLE = {
   books: new URL('../samples/purchase-register-2026-11.csv', import.meta.url).href,
@@ -406,9 +408,9 @@ class DeskView {
     $('#t-eligible').textContent = m.credit.eligible;
     $('#t-atrisk').textContent = m.credit.atRisk;
     $('#t-blocked').textContent = m.credit.blocked;
-    $('#c-eligible').textContent = `${m.invoicesByVerdict.eligible} invoices`;
-    $('#c-atrisk').textContent = `${m.invoicesByVerdict.at_risk} invoices`;
-    $('#c-blocked').textContent = `${m.invoicesByVerdict.blocked} invoices`;
+    $('#c-eligible').textContent = countLabel(m.invoicesByVerdict.eligible, 'invoice');
+    $('#c-atrisk').textContent = countLabel(m.invoicesByVerdict.at_risk, 'invoice');
+    $('#c-blocked').textContent = countLabel(m.invoicesByVerdict.blocked, 'invoice');
     $('#import-notes').replaceChildren(...m.importNotes.map((n) => h('li', {}, n)));
     $('#import-notes').hidden = !m.importNotes.length;
     for (const filter of FILTERS) $(`#filter-${filter}`).setAttribute('aria-pressed', String(filter === this.filter));
