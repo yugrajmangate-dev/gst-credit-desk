@@ -4,6 +4,8 @@ An open agentic website that checks a month's GST input tax credit for an Indian
 
 Add the month's purchase register (CSV) and the GSTR-2B (JSON from the GST portal). The desk matches every invoice, applies the credit rules of Sections 16 and 17(5) of the CGST Act, and shows what is safe to claim, what is at risk and why, what is blocked, and which suppliers must fix their GSTR-1. An assistant built on the [Worldwide Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web) explains each finding, checks GSTINs and blocked credits, flags doubtful purchases and drafts supplier follow-ups in English, Hindi or Marathi.
 
+**Live:** https://gst-credit-desk.vercel.app (load the sample month to try it without your own files).
+
 **The books never leave the browser.** The page reads the files itself; there is no server, ours included. The assistant runs in the browser too, on the AI provider and key the visitor chooses.
 
 ## Why

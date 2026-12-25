@@ -10,9 +10,11 @@
   - Checked in Chrome on localhost: sample month shows ₹1,14,327 safe, ₹32,484 at risk, ₹700 blocked; the runtime mounts with "11 website actions connected".
   - Not tested yet: a real model run (needs the entrant's key), hosting.
 
+- 2026-12-25: with the entrant's OK, the repo is public and the site is live at https://gst-credit-desk.vercel.app (Vercel project gst-credit-desk, deployed from `site/` with `vercel deploy --prod`; no git auto-deploy, so redeploy after changes). The conformance check on the https URL gives Result PASS, S2 included (P2 skipped without a key). Checked in Chrome on the live URL: sample month gives the same totals, 18 rows, "11 website actions connected", no console errors. `site/.vercelignore` keeps `.env*` out of uploads (the CLI's link step writes a `.env.local` with a short-lived token).
+
 ## Next
-1. Entrant: OK to host the site publicly (Vercel, like Night Watch) and to make the GitHub repo public.
+1. Entrant: click "Start project" on the Open Agentic Web Devpost page (it shows a CAPTCHA); Claude then fills it from docs/SUBMISSION.md.
 2. Entrant: an LLM key with a spending limit (Otari or OpenRouter), entered in the page's AI model settings, to try the sample queries once.
-3. After hosting: run `npm run check -- <https URL>` (with a key in CONFORMANCE_OTARI_API_KEY for P2), fix anything it finds.
+3. With the key: rerun `npm run check -- https://gst-credit-desk.vercel.app/` with CONFORMANCE_OTARI_API_KEY set for P2.
 4. Entrant: record the video (docs/VIDEO_SCRIPT.md), own voice, under 2 minutes; upload Public.
 5. Entrant: Devpost project from docs/SUBMISSION.md, agreement ticks, submit by Sat Jan 9 (deadline Jan 11, 9:30 PM IST).

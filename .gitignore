@@ -5,3 +5,4 @@ dist/
 !.env.example
 .spec/
 .DS_Store
+.vercel

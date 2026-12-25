@@ -1,6 +1,6 @@
 # Devpost submission text (draft, 2026-12-24)
 
-Fill in the two links marked LINK once the site is hosted and the video is up. Every claim below is checked against the code and the test or check results named in brackets; keep it that way when editing.
+Fill in the video link marked LINK once the video is up. Every claim below is checked against the code and the test or check results named in brackets; keep it that way when editing.
 
 ## Project name
 GST Credit Desk
@@ -43,11 +43,11 @@ javascript, html, css, agentic-web, nsdeploy-runtime, otari, node-test
 
 ## Testing
 - `npm test`: 30 tests pass (the spec's agentified-site test kit with a scripted model, and the desk's rules and actions).
-- The spec's conformance check (`conformance/check_site.mjs`, commit 287d599) on the local site: Result PASS. S1, M1 to M5, L1, N1 to N12, F1, R1, P1, P3, P4, P5, P6 pass; S2 (HTTPS) only warns on localhost; P2 was skipped without a real key. Run it again on the hosted URL before submitting.
+- The spec's conformance check (`conformance/check_site.mjs`, commit 287d599) on the hosted site https://gst-credit-desk.vercel.app/ (2026-12-25): Result PASS. S1, S2, M1 to M5, L1, N1 to N12, F1, R1, P1, P3, P4, P5, P6 pass; P2 (a real model call) was skipped without a key.
 
 ## Try it out
-- Site: LINK (hosted)
-- Code: https://github.com/yugrajmangate-dev/gst-credit-desk (public once the entrant agrees)
+- Site: https://gst-credit-desk.vercel.app
+- Code: https://github.com/yugrajmangate-dev/gst-credit-desk
 
 ## Video
 LINK (YouTube, under 2 minutes, entrant's own voice; script in docs/VIDEO_SCRIPT.md)

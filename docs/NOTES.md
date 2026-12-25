@@ -11,3 +11,4 @@ Decisions, requirements and lessons go here.
 - Writes run with no dialog in the patched runtime (a known gap the skill documents). Every write here is undoable on the page; the one destructive action, forget, is irreversible and confirmed in a dialog.
 - Follow-up drafts are checked by the site, not trusted from the model: every invoice number must appear, and Hindi or Marathi must be at least half Devanagari (same check as GSTSathi's Dec 24 fix).
 - The bridge imports only `js/desk.js`, never the page object, and a test enforces it: callers can never reach a visitor's books.
+- 2026-12-25: hosted on Vercel from site/. Lesson: `vercel link` drops a .env.local (OIDC token) into the folder being deployed; delete it and keep a .vercelignore with .env* before the first deploy.
