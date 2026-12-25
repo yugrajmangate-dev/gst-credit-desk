@@ -44,6 +44,7 @@ javascript, html, css, agentic-web, nsdeploy-runtime, otari, node-test
 ## Testing
 - `npm test`: 30 tests pass (the spec's agentified-site test kit with a scripted model, and the desk's rules and actions).
 - The spec's conformance check (`conformance/check_site.mjs`, commit 287d599) on the hosted site https://gst-credit-desk.vercel.app/ (2026-12-25): Result PASS. S1, S2, M1 to M5, L1, N1 to N12, F1, R1, P1, P3, P4, P5, P6 pass; P2 (a real model call) was skipped without a key.
+- The spec's partner checker (`skills/agentify-website/scripts/check_partner.mjs`) on https://gst-credit-desk.vercel.app/gst_credit_desk with another origin: "OK: can be called". It lists the network, the bridge and the three reads it shares.
 
 ## Try it out
 - Site: https://gst-credit-desk.vercel.app
