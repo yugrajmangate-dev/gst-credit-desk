@@ -29,12 +29,14 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
 .promises li { background: var(--primary-soft); border-radius: var(--radius); padding: 14px 16px; font-size: 0.95rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-top: 24px; }
 .card h2, .assistant h2 { margin: 0 0 8px; font-size: 1.35rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+/* A file input's built-in width must not widen its grid column on a phone. */
+.grid > * { min-width: 0; }
 label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
 label small { font-weight: 400; color: var(--muted); }
 .optional { font-weight: 400; color: var(--muted); }
 input, select { font: inherit; padding: 9px 10px; border: 1px solid #b9b7af; border-radius: 8px; background: #fff; color: var(--fg); }
-input[type="file"] { padding: 7px; }
+input[type="file"] { padding: 7px; max-width: 100%; min-width: 0; }
 button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 10px 16px; background: var(--primary); color: #fff; cursor: pointer; }
 button:hover { filter: brightness(1.1); }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }

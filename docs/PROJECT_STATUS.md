@@ -20,3 +20,4 @@
 3. With the key: rerun `npm run check -- https://gst-credit-desk.vercel.app/` with CONFORMANCE_OTARI_API_KEY set for P2.
 4. Entrant: record the video (docs/VIDEO_SCRIPT.md), own voice, under 2 minutes; upload Public.
 5. Entrant: Devpost project from docs/SUBMISSION.md, agreement ticks, submit by Sat Jan 9 (deadline Jan 11, 9:30 PM IST).
+- 2026-12-26: phone check (390 px, DevTools device emulation): the file inputs widened their grid column to 395 px, so phones zoomed out a little. Fixed with `minmax(min(280px, 100%), 1fr)`, `min-width: 0` on grid items and `max-width: 100%` on file inputs; redeployed. Trial Room, Callout and Bhav Bolo pages fit 390 px with no overflow.
